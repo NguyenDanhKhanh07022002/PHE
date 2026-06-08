@@ -1,0 +1,2 @@
+ALTER TABLE life_events
+    ADD COLUMN IF NOT EXISTS reminder_sent_at TIMESTAMPTZ;

@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: lineage-server
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/lineage}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:1234}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+lineage:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-change-me-use-long-random-string-in-production}
+    access-minutes: ${JWT_ACCESS_MINUTES:30}
+    refresh-days: ${JWT_REFRESH_DAYS:30}
+  oauth:
+    trust-mobile-tokens: ${OAUTH_TRUST_MOBILE:false}
+  app:
+    base-url: ${APP_BASE_URL:http://localhost:8080}
+  storage:
+    local-dir: ${LOCAL_STORAGE_DIR:./uploads}
+  features:
+    google-calendar-sync: ${FEATURE_GOOGLE_CALENDAR:false}
+
+server:
+  port: ${PORT:8080}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui
+
+logging:
+  level:
+    com.lineage: INFO
